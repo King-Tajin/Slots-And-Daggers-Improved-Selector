@@ -11,4 +11,4 @@ A BepInEx 5 plugin for Slots & Daggers that replaces the hard selection frames w
 ## Build
 
 1. Create a `libs/` folder next to the `.csproj` and copy in the `Assembly-CSharp`, `UnityEngine` and `UnityEngine.CoreModule` DLLs from your game install. BepInEx comes from the `BepInEx.Core` NuGet package.
-2. Run `dotnet build`, or `dotnet build -c Release` to create the Thunderstore package.
+2. Run `dotnet build -c Release`. The package is written to `dist/`.

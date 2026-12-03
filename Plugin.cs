@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BepInEx;
 using UnityEngine;
 
@@ -10,8 +11,8 @@ namespace ImprovedSelector
     {
         private const float FullScanInterval = 1f;
 
+        private readonly HashSet<string> loggedErrors = new HashSet<string>();
         private float nextFullScan;
-        private bool scanFailed;
 
         private void Awake()
         {
@@ -20,11 +21,6 @@ namespace ImprovedSelector
 
         private void LateUpdate()
         {
-            if (scanFailed)
-            {
-                return;
-            }
-
             try
             {
                 FrameScanner.ScanOwners();
@@ -37,8 +33,10 @@ namespace ImprovedSelector
             }
             catch (Exception e)
             {
-                Logger.LogError(e);
-                scanFailed = true;
+                if (loggedErrors.Add(e.ToString()))
+                {
+                    Logger.LogError(e);
+                }
             }
         }
     }
