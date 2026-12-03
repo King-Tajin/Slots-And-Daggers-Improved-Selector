@@ -1,43 +1,41 @@
 using System;
-using System.Collections.Generic;
 using BepInEx;
-using UnityEngine;
+using HarmonyLib;
 
 namespace ImprovedSelector
 {
-    [BepInPlugin("com.king_tajin.improvedselector", "Improved Selector", "0.3.1")]
+    [BepInPlugin("com.king_tajin.improvedselector", "Improved Selector", "0.3.2")]
     [BepInProcess("Slots and Daggers.exe")]
     public class Plugin : BaseUnityPlugin
     {
-        private const float FullScanInterval = 1f;
-
-        private readonly HashSet<string> loggedErrors = new HashSet<string>();
-        private float nextFullScan;
-
         private void Awake()
         {
-            Logger.LogInfo("Improved Selector loaded");
-        }
+            FrameScanner.Initialize(Logger);
 
-        private void LateUpdate()
-        {
-            try
+            Harmony harmony = new Harmony("com.king_tajin.improvedselector");
+            foreach (Type patch in new[]
             {
-                FrameScanner.ScanOwners();
-
-                if (Time.unscaledTime >= nextFullScan)
+                typeof(SpinnerWheelFramePatch),
+                typeof(PowerUpButtonFramePatch),
+                typeof(EquipmentButtonFramePatch),
+                typeof(ModDongleFramePatch),
+                typeof(ProgressIconFramePatch),
+                typeof(UpgradeShopOptionFramePatch),
+                typeof(ContinueButtonFramePatch),
+                typeof(LevelSelectScreenFramePatch)
+            })
+            {
+                try
                 {
-                    nextFullScan = Time.unscaledTime + FullScanInterval;
-                    FrameScanner.ScanAll();
+                    harmony.PatchAll(patch);
                 }
-            }
-            catch (Exception e)
-            {
-                if (loggedErrors.Add(e.ToString()))
+                catch (Exception e)
                 {
                     Logger.LogError(e);
                 }
             }
+
+            Logger.LogInfo("Improved Selector loaded");
         }
     }
 }

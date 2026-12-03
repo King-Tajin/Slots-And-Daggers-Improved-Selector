@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using BepInEx.Logging;
 using UnityEngine;
 
 namespace ImprovedSelector
@@ -8,108 +9,97 @@ namespace ImprovedSelector
     internal static class FrameScanner
     {
         private const string FrameName = "Selection Frame";
+        private const BindingFlags Flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
-        private static readonly Type[] NamedOwners =
+        private static readonly Dictionary<string, FieldInfo> FieldCache = new Dictionary<string, FieldInfo>();
+        private static readonly HashSet<string> LoggedErrors = new HashSet<string>();
+
+        private static ManualLogSource log;
+
+        internal static void Initialize(ManualLogSource logger)
         {
-            typeof(ModDongle),
-            typeof(ProgressIcon),
-            typeof(UpgradeShopOption)
-        };
+            log = logger;
+        }
 
-        private static readonly FieldTarget[] Targets =
+        internal static void Report(Exception e)
         {
-            new FieldTarget(typeof(SpinnerWheel), "selectionFrame", true),
-            new FieldTarget(typeof(PowerUpButton), "selectionFrameActive", false),
-            new FieldTarget(typeof(PowerUpButton), "selectionFramePassive", false),
-            new FieldTarget(typeof(EquipmentSelectionButton), "lockedInFrame", false)
-        };
-
-        private static readonly HashSet<int> HandledOwners = new HashSet<int>();
-
-        internal static void ScanOwners()
-        {
-            foreach (FieldTarget target in Targets)
+            if (LoggedErrors.Add(e.ToString()))
             {
-                target.Attach();
-            }
-
-            foreach (Type owner in NamedOwners)
-            {
-                foreach (UnityEngine.Object instance in UnityEngine.Object.FindObjectsByType(owner, FindObjectsInactive.Include, FindObjectsSortMode.None))
-                {
-                    Component component = instance as Component;
-                    if (component == null || !HandledOwners.Add(instance.GetInstanceID()))
-                    {
-                        continue;
-                    }
-
-                    foreach (SpriteRenderer renderer in component.GetComponentsInChildren<SpriteRenderer>(true))
-                    {
-                        if (renderer.name == FrameName)
-                        {
-                            GlowFrame.Attach(renderer, false);
-                        }
-                    }
-                }
+                log.LogError(e);
             }
         }
 
-        internal static void ScanAll()
+        internal static void AttachField<T>(T owner, string fieldName, bool inwardOnly) where T : Component
         {
-            foreach (SpriteRenderer renderer in UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            FieldInfo field = GetField(typeof(T), fieldName);
+            if (field == null)
             {
-                if (renderer.name == FrameName)
+                return;
+            }
+
+            GameObject frame = field.GetValue(owner) as GameObject;
+            if (frame == null)
+            {
+                return;
+            }
+
+            foreach (SpriteRenderer renderer in frame.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                GlowFrame.Attach(renderer, inwardOnly);
+            }
+        }
+
+        internal static void AttachNamed(Component owner, string frameName = FrameName)
+        {
+            AttachNamedRenderers(owner.gameObject, frameName);
+        }
+
+        internal static void AttachNamedInField<T>(T owner, string fieldName, string frameName = FrameName) where T : Component
+        {
+            FieldInfo field = GetField(typeof(T), fieldName);
+            if (field == null)
+            {
+                return;
+            }
+
+            object value = field.GetValue(owner);
+            Component component = value as Component;
+            GameObject root = component != null ? component.gameObject : value as GameObject;
+            if (root == null)
+            {
+                return;
+            }
+
+            AttachNamedRenderers(root, frameName);
+        }
+
+        private static void AttachNamedRenderers(GameObject root, string frameName)
+        {
+            foreach (SpriteRenderer renderer in root.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (renderer.name == frameName)
                 {
                     GlowFrame.Attach(renderer, false);
                 }
             }
         }
 
-        private sealed class FieldTarget
+        private static FieldInfo GetField(Type owner, string fieldName)
         {
-            private readonly bool inwardOnly;
-            private readonly HashSet<int> handled = new HashSet<int>();
-
-            internal FieldTarget(Type owner, string fieldName, bool inwardOnly)
+            string key = owner.FullName + "." + fieldName;
+            if (FieldCache.TryGetValue(key, out FieldInfo cached))
             {
-                Owner = owner;
-                this.inwardOnly = inwardOnly;
-                Field = owner.GetField(fieldName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                return cached;
             }
 
-            private Type Owner { get; }
-
-            private FieldInfo Field { get; }
-
-            internal void Attach()
+            FieldInfo field = owner.GetField(fieldName, Flags);
+            if (field == null)
             {
-                if (Field == null)
-                {
-                    return;
-                }
-
-                foreach (UnityEngine.Object instance in UnityEngine.Object.FindObjectsByType(Owner, FindObjectsInactive.Include, FindObjectsSortMode.None))
-                {
-                    int id = instance.GetInstanceID();
-                    if (handled.Contains(id))
-                    {
-                        continue;
-                    }
-
-                    GameObject frame = Field.GetValue(instance) as GameObject;
-                    if (frame == null)
-                    {
-                        continue;
-                    }
-
-                    handled.Add(id);
-
-                    foreach (SpriteRenderer renderer in frame.GetComponentsInChildren<SpriteRenderer>(true))
-                    {
-                        GlowFrame.Attach(renderer, inwardOnly);
-                    }
-                }
+                log.LogWarning("Could not find " + key + ", the game may have been updated");
             }
+
+            FieldCache[key] = field;
+            return field;
         }
     }
 }
