@@ -2,6 +2,21 @@
 
 Replaces the hard yellow selection rectangle in Slots & Daggers with a soft glow.
 
+## Features
+
+![Selector Glow Comparison](https://raw.githubusercontent.com/King-Tajin/Slots-And-Daggers-Improved-Selector/master/Images/comparison.png)
+
+The hard selection frame is replaced with a soft glow in these places:
+
+- Slot wheels (bottom of comparison image)
+- Power-up buttons
+- Upgrade shop options
+- Modifier shop (top of comparison image)
+- Progress screen icons
+- The continue button
+- The equipment selection screen at the start of a run
+- The level select screen
+
 ## Installation
 
 Install with a mod manager such as r2modman or the Thunderstore Mod Manager, then launch the game.

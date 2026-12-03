@@ -2,6 +2,21 @@
 
 A BepInEx 5 plugin for Slots & Daggers that replaces the hard selection frames with a soft glow.
 
+## Features
+
+![Selector Glow Comparison](Images/comparison.png)
+
+The hard selection frame is replaced with a soft glow in these places:
+
+- Slot wheels (bottom of comparison image)
+- Power-up buttons
+- Upgrade shop options
+- Modifier shop (top of comparison image)
+- Progress screen icons
+- The continue button
+- The equipment selection screen at the start of a run
+- The level select screen
+
 ## Install
 
 1. Install BepInEx 5 into the game folder.
