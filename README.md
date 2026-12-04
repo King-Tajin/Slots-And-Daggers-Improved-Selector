@@ -11,6 +11,7 @@ The hard selection frame is replaced with a soft glow in these places:
 - Slot wheels (bottom of comparison image)
 - Power-up buttons
 - Upgrade shop options
+- Slot symbol inventory above the upgrade shop
 - Modifier shop (top of comparison image)
 - Progress screen icons
 - The continue button

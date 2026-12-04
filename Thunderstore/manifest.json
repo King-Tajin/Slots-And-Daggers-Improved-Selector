@@ -1,6 +1,6 @@
 {
   "name": "ImprovedSelector",
-  "version_number": "0.3.2",
+  "version_number": "0.3.3",
   "website_url": "https://github.com/King-Tajin/Slots-And-Daggers-Improved-Selector",
   "description": "Replaces the hard yellow selection rectangle in Slots & Daggers with a soft glow.",
   "dependencies": [

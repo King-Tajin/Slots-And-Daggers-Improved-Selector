@@ -101,6 +101,22 @@ namespace ImprovedSelector
         }
     }
 
+    [HarmonyPatch(typeof(SlotSymbolInventoryIcon), nameof(SlotSymbolInventoryIcon.Inintialize))]
+    internal static class SlotSymbolInventoryIconFramePatch
+    {
+        private static void Postfix(SlotSymbolInventoryIcon __instance)
+        {
+            try
+            {
+                FrameScanner.AttachNamed(__instance);
+            }
+            catch (Exception e)
+            {
+                FrameScanner.Report(e);
+            }
+        }
+    }
+
     [HarmonyPatch(typeof(ContinueButtonManager), "Start")]
     internal static class ContinueButtonFramePatch
     {

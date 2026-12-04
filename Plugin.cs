@@ -4,7 +4,7 @@ using HarmonyLib;
 
 namespace ImprovedSelector
 {
-    [BepInPlugin("com.king_tajin.improvedselector", "Improved Selector", "0.3.2")]
+    [BepInPlugin("com.king_tajin.improvedselector", "Improved Selector", "0.3.3")]
     [BepInProcess("Slots and Daggers.exe")]
     public class Plugin : BaseUnityPlugin
     {
@@ -21,6 +21,7 @@ namespace ImprovedSelector
                 typeof(ModDongleFramePatch),
                 typeof(ProgressIconFramePatch),
                 typeof(UpgradeShopOptionFramePatch),
+                typeof(SlotSymbolInventoryIconFramePatch),
                 typeof(ContinueButtonFramePatch),
                 typeof(LevelSelectScreenFramePatch)
             })
