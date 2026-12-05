@@ -4,7 +4,7 @@ using HarmonyLib;
 
 namespace ImprovedSelector
 {
-    [BepInPlugin("com.king_tajin.improvedselector", "Improved Selector", "0.3.3")]
+    [BepInPlugin("com.king_tajin.improvedselector", "Improved Selector", "0.4.0")]
     [BepInProcess("Slots and Daggers.exe")]
     public class Plugin : BaseUnityPlugin
     {

@@ -9,7 +9,7 @@ namespace ImprovedSelector
 
         private const string ReferenceName = "Background";
         private const float SolidThreshold = 0.8f;
-        private const float BloomLevel = 1f;
+        private const float BloomLevel = 1.15f;
 
         private static readonly Dictionary<Sprite, bool> SolidCache = new Dictionary<Sprite, bool>();
 
@@ -128,7 +128,7 @@ namespace ImprovedSelector
             glow.transform.localPosition = Vector3.zero;
             glow.transform.localRotation = Quaternion.identity;
 
-            float pad = GlowSprite.PadFor(glow.sprite.pixelsPerUnit);
+            float pad = GlowSprite.PadFor(glow.sprite);
 
             if (source.drawMode != SpriteDrawMode.Simple)
             {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Changed the shape of the selector to be more rectangular.
+- Made the selector a higher resolution and dithered.
+- Made the glow on the slot wheels no longer stick out past the wheel outlines.
+
 ## 0.3.3
 
 - Added the modded selector to the slot symbol inventory above the upgrade shop.
