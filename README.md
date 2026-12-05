@@ -4,7 +4,7 @@ A BepInEx 5 plugin for Slots & Daggers that replaces the hard selection frames w
 
 ## Features
 
-![Selector Glow Comparison](Images/comparison.png)
+![Selector Glow Comparison](Images/comparison-v0.4.0.png)
 
 The hard selection frame is replaced with a soft glow in these places:
 

@@ -4,7 +4,7 @@ Replaces the hard yellow selection rectangle in Slots & Daggers with a soft glow
 
 ## Features
 
-![Selector Glow Comparison](https://raw.githubusercontent.com/King-Tajin/Slots-And-Daggers-Improved-Selector/master/Images/comparison.png)
+![Selector Glow Comparison](https://raw.githubusercontent.com/King-Tajin/Slots-And-Daggers-Improved-Selector/master/Images/comparison-v0.4.0.png)
 
 The hard selection frame is replaced with a soft glow in these places:
 
